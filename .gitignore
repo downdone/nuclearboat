@@ -1,0 +1,19 @@
+# 本地套件、构建树与工具输出不进入源码。验证见 docs/engineering/framework-build.md。
+/out/
+/CMakeUserPresets.json
+/.cache/
+
+# 原型历史归档与随包私有状态仅本地保留。
+/nuclearboat-desktop-v*.zip
+/archive/**/*.zip
+/Data/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+__pycache__/
+*.pyc
+.env
+.env.local

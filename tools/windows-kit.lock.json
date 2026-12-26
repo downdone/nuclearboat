@@ -1,0 +1,26 @@
+{
+  "qtbase.7z": {
+    "package": "qt.qt6.6121.win64_mingw",
+    "version": "6.12.1-0-202611180427",
+    "url": "https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121_mingw/qt.qt6.6121.win64_mingw/6.12.1-0-202611180427qtbase-Windows-Windows_11_24H2-Mingw-Windows-Windows_11_24H2-X86_64.7z",
+    "sizeBytes": 24186936,
+    "sha1": "8c78eb304c62d7fba14f1cbc6aec0e6ccfee2df8",
+    "sha256": "3331d18efd754166872246e04e32e25809f748a487f04cf2ca3d7d37945e21ae"
+  },
+  "qtsvg.7z": {
+    "package": "qt.qt6.6121.win64_mingw",
+    "version": "6.12.1-0-202611180427",
+    "url": "https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121_mingw/qt.qt6.6121.win64_mingw/6.12.1-0-202611180427qtsvg-Windows-Windows_11_24H2-Mingw-Windows-Windows_11_24H2-X86_64.7z",
+    "sizeBytes": 348742,
+    "sha1": "10562c8e455118fe90e35e4adce8d2b018a94453",
+    "sha256": "e270a1f19a031429c2c717a63ddb2d2190f6ac78b25705eb9014c2e45915ea43"
+  },
+  "mingw1510.7z": {
+    "package": "qt.tools.win64_mingw1510",
+    "version": "15.1.0-202610271023",
+    "url": "https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/tools_mingw1510/qt.tools.win64_mingw1510/15.1.0-202610271023mingw1510.7z",
+    "sizeBytes": 129386456,
+    "sha1": "c32ac26e95383acf210ca9db74d16171402dae45",
+    "sha256": "23250e2bb68d8e9a54170975d0027a405175c7ed01b397ffe72e2e89bfe00ed3"
+  }
+}

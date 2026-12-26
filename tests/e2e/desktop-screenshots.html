@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- E2E-16、E2E-13 · 仅浏览同一结果目录下由 Qt Test 生成的原始 PNG。核验方法见 desktop-connection-recovery.md。 -->
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>nuclearboat · 桌面截图验收</title>
+<style>
+:root { color-scheme:dark; font:15px "Segoe UI","Microsoft YaHei UI",sans-serif; background:#101113; color:#edeff2 }
+body { margin:0 auto; padding:28px 3vw; max-width:1800px }
+header,nav { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+h1 { font-size:22px; margin:0 auto 0 0; font-weight:600 }
+h1 span { color:#9ba4b1; font-weight:400; margin-left:14px; font-size:16px }
+nav { margin:24px 0; border-bottom:1px solid #31343a; padding-bottom:18px; gap:6px }
+nav .break { flex-basis:100%;height:0 }
+button,select { color:#c4cbd3; background:#1a1c20; padding:8px 13px; font:inherit; border:1px solid transparent; border-radius:6px }
+button { cursor:pointer }
+button[aria-pressed=true] { background:#293443; color:#8dbfff }
+button:hover,select:hover { border-color:#465163 }
+main.recovery { grid-template-columns:repeat(3,1fr) }
+main { display:grid; grid-template-columns:996fr 660fr; gap:2vw }
+figure { min-width:0; margin:0 }
+figcaption { color:#a3adbb; margin-bottom:12px; font-variant-numeric:tabular-nums }
+img { display:block; width:100%; max-width:var(--width); border:1px solid #40434b; border-radius:6px }
+a { color:#72b1fc }
+@media(max-width:1050px){main,main.recovery{grid-template-columns:1fr;gap:32px}}
+</style>
+<header><h1>nuclearboat<span>桌面截图验收</span></h1>
+<select aria-label="平台和缩放" id="scale">
+<option value="offscreen/100">Qt 离屏 · 100%</option>
+<option value="offscreen/125">Qt 离屏 · 125%</option>
+<option value="offscreen/150">Qt 离屏 · 150%</option>
+<option value="offscreen/200">Qt 离屏 · 200%</option>
+</select></header>
+<nav aria-label="界面状态"></nav>
+<main></main>
+<script>
+const states = [
+  ['16-home','首页'], ['17-routing','全局路由'], ['18-editing','编辑列表'], ['19-marked','批量勾选'], ['20-selected','单击选中'],
+  ['09-config','配置'], ['10-data','数据'], ['11-settings','设置'],
+  ['12-empty','空目录'], ['13-subscribe','添加订阅'], ['14-http','手动添加'], ['15-preview','保存确认',396],
+  ['01-name','名称焦点'], ['02-latency','测速焦点'], ['03-details','详情焦点'],
+  ['04-collapsed','折叠'], ['05-expanded','展开'], ['06-connected','已连接'],
+  ['07-connection-details','连接详情',396], ['08-inline-error','原位错误']
+];
+const recovery = [
+  ['gap', '序号跳过 40'], ['last', '末条丢失'], ['expired', '结果过期']
+];
+const catalog = [
+  ['saved', '保存首条'], ['reopened', '关闭后重开'], ['appended', '追加第二条']
+];
+const selection = [
+  ['selected', '选中东京 02'], ['details', '编辑上海 01'], ['reopened', '收藏后重开'],
+  ['vless','编辑 VLESS'], ['vless-compact','窄窗下半页',660], ['vless-list','保存并重开']
+];
+const scale = document.querySelector('#scale');
+const main = document.querySelector('main');
+let selected = 0;
+function show() {
+  document.querySelectorAll('button').forEach((btn,i)=>btn.setAttribute('aria-pressed',i===selected));
+  main.replaceChildren();
+  const fixed = selected >= states.length;
+  const [folder, samples] = [['recovery',recovery],['catalog',catalog],['selection',selection]][selected-states.length] || [];
+  scale.disabled = scale.hidden = fixed;
+  main.classList.toggle('recovery', fixed);
+  const views = fixed ? samples.map(([id, label, width])=>[
+    folder+'/'+id+'.png', label+(width ? ' · 660 × 480' : ' · 996 × 662')+' · 离屏 100%', width || 996
+  ]) : ['996x662','660x480'].map(size=>[
+    scale.value + '/' + size + '/' + states[selected][0] + '.png',
+    size.replace('x',' × ') + ' · ' + states[selected][1],
+    states[selected][2] || parseInt(size)
+  ]);
+  for (const [path, caption, width] of views) {
+    const frame = document.createElement('figure');
+    const label = document.createElement('figcaption');
+    const link = document.createElement('a');
+    const image = new Image();
+    label.textContent = caption;
+    image.alt = label.textContent;
+    image.style.setProperty('--width',width+'px');
+    image.onerror = ()=>label.textContent += ' · 缺少截图';
+    link.href = image.src = path;
+    link.target = '_blank';
+    link.append(image);
+    frame.append(label,link);
+    main.append(frame);
+  }
+}
+[...states,['recovery','窗口恢复'],['catalog','保存与重开'],['selection','选线与详情']].forEach(([,label],i)=>{
+  if (i === 8 || i === 16) {
+    const line = document.createElement('span');
+    line.className = 'break';
+    document.querySelector('nav').append(line);
+  }
+  const btn = document.createElement('button');
+  btn.textContent = label;
+  btn.onclick = ()=>{ selected=i; show() };
+  document.querySelector('nav').append(btn);
+});
+scale.onchange = show;
+show();
+for (const ratio of [100,125,150,175,200]) {
+  const probe = new Image();
+  probe.onload = ()=>{
+    const path = 'windows/'+ratio;
+    scale.add(new Option('Windows · '+ratio+'%',path));
+    if (ratio===150 && scale.value==='offscreen/100') { scale.value=path; show() }
+  };
+  probe.src='windows/'+ratio+'/996x662/16-home.png';
+}
+</script>
+</html>

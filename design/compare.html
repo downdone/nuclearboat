@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../assets/app.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="compare.css"><title>nuclearboat · 方案对比</title>
+</head>
+<body>
+<header><div class="top"><a class="brand" href="../index.html"><img src="../assets/lockup.svg" alt="nuclearboat"></a><nav><a href="scenarios.html">使用场景</a>
+<a href="compare.html" aria-current="page">方案对比</a><a href="reference.html" >原型分析</a><a href="product.html" >功能定义</a><a href="index.html" >视觉规范</a>
+<a class="navlink" href="../index.html">打开桌面原型　↗</a></nav></div></header>
+<main class="compare"><div class="compareTitle">
+<div><h1>三套桌面外观</h1><p>相同的节点、行距和窗口尺寸。点击界面可放大，按左右键在同一位置切换方案。</p></div>
+<div class="mode" aria-label="预览颜色"><button aria-pressed="true" data-mode="dark">深色</button><button aria-pressed="false" data-mode="light">浅色</button></div></div>
+<div class="variants"><section class="variant" data-key="a" style="--color:#185FB8">
+<div class="name"><h2>A　潜航</h2><span>默认方案</span></div>
+<div class="suite"><img class="app" src="../assets/app.svg" alt="A 应用图标"><img class="combo" src="../assets/lockup.svg" alt="nuclearboat"></div>
+<div class="sizes"><small>托盘 · 16 px</small><span><img src="../assets/tray.svg" alt="浅底"></span><span class="reverse"><img src="../assets/tray-light.svg" alt="深底"></span><small class="hex"><i></i>#185FB8</small></div>
+<button class="screen" aria-label="放大A方案"><img src="../previews/home.png" alt="A 桌面首页"></button>
+<div class="specText"><p>保留艇身与指挥塔，用一道水平留白划开上、下艇壳。</p><p>冷灰底，浅蓝选中行，蓝色开关。</p></div>
+<div class="variantLinks"><a class="demo" href="../index.html?vi=a&amp;theme=dark">试用 A　↗</a><a download href="../assets/app.svg">SVG ↓</a><a download href="../assets/nuclearboat.ico">ICO ↓</a></div></section><section class="variant" data-key="b" style="--color:#00766E">
+<div class="name"><h2>B　双径</h2><span>备选方案</span></div>
+<div class="suite"><img class="app" src="../assets/b/app.svg" alt="B 应用图标"><img class="combo" src="../assets/b/lockup.svg" alt="nuclearboat"></div>
+<div class="sizes"><small>托盘 · 16 px</small><span><img src="../assets/b/tray.svg" alt="浅底"></span><span class="reverse"><img src="../assets/b/tray-light.svg" alt="深底"></span><small class="hex"><i></i>#00766E</small></div>
+<button class="screen" aria-label="放大B方案"><img src="../previews/home-b.png" alt="B 桌面首页"></button>
+<div class="specText"><p>两条斜向线段在顶部相接，构成小写 n 和一条分流路径。</p><p>青绿色强调，深色侧栏，细线指示位置。</p></div>
+<div class="variantLinks"><a class="demo" href="../index.html?vi=b&amp;theme=dark">试用 B　↗</a><a download href="../assets/b/app.svg">SVG ↓</a><a download href="../assets/b/nuclearboat.ico">ICO ↓</a></div></section><section class="variant" data-key="c" style="--color:#5356AD">
+<div class="name"><h2>C　声标</h2><span>备选方案</span></div>
+<div class="suite"><img class="app" src="../assets/c/app.svg" alt="C 应用图标"><img class="combo" src="../assets/c/lockup.svg" alt="nuclearboat"></div>
+<div class="sizes"><small>托盘 · 16 px</small><span><img src="../assets/c/tray.svg" alt="浅底"></span><span class="reverse"><img src="../assets/c/tray-light.svg" alt="深底"></span><small class="hex"><i></i>#5356AD</small></div>
+<button class="screen" aria-label="放大C方案"><img src="../previews/home-c.png" alt="C 桌面首页"></button>
+<div class="specText"><p>同心弧留出缺口，外侧节点标记出口方向。</p><p>中性灰底，靛蓝实色选中行，弱化其他图标。</p></div>
+<div class="variantLinks"><a class="demo" href="../index.html?vi=c&amp;theme=dark">试用 C　↗</a><a download href="../assets/c/app.svg">SVG ↓</a><a download href="../assets/c/nuclearboat.ico">ICO ↓</a></div></section></div>
+<div class="pick"><strong>建议保留 A</strong><p>艇身剪影与名称联系最直接，浅蓝选中行和灰色详情按钮让延迟、超时和当前线路更容易区分。偏好细线导航可以试 B，偏好高对比选中背景可以试 C。</p></div>
+<h2>缩小后，什么还看得清？</h2>
+<table><tr><th>方案</th><th>优势</th><th>取舍</th></tr><tr><td>A　潜航</td><td>潜艇轮廓直接呼应名称，适合长期驻留的桌面工具。</td><td>16 px 下艇身较扁，要为托盘单独调整高度。</td></tr><tr><td>B　双径</td><td>单色轮廓清楚，在系统托盘里仍能辨认出字母。</td><td>字母本身比较常见，与潜艇的联系更弱。</td></tr><tr><td>C　声标</td><td>与测速、状态和诊断含义接近，深浅两色都醒目。</td><td>同心弧容易被理解为无线或雷达图标。</td></tr></table>
+<p class="moreLinks">点击对应方案的试用链接可打开桌面原型。<a href="index.html">查看完整视觉规范与源文件 →</a></p>
+<dialog id="zoom"><div class="zoombar"><div class="mode"><button data-zoom="0">A　潜航</button><button data-zoom="1">B　双径</button><button data-zoom="2">C　声标</button></div>
+<button class="swap">切换到浅色</button><button class="dismiss" aria-label="关闭">×</button></div><img id="detail" alt="放大桌面预览"></dialog>
+<script src="compare.js"></script>
+<div class="foot"><span>nuclearboat　 /　桌面交互原型　 /　03</span><a href="../index.html">返回原型　→</a></div></main>
+</body></html>

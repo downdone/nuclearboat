@@ -1,0 +1,11 @@
+// M04 · 构建时嵌入三个受控文档。运行时只读，禁止依赖工作目录。
+// 验证　settings.unit-tests.cpp、I2
+#pragma once
+namespace nuclearboat::ui::pages::references {
+inline constexpr char featureBaseline[] = R"nbdoc(@feature_baseline@)nbdoc";
+inline constexpr char visualGuide[] = R"nbdoc(@visual_guide@)nbdoc";
+inline constexpr char referenceAnalysis[] = R"nbdoc(@reference_analysis@)nbdoc";
+inline constexpr char featureBaselineEnglish[] = R"nbdoc(@feature_baseline_english@)nbdoc";
+inline constexpr char visualGuideEnglish[] = R"nbdoc(@visual_guide_english@)nbdoc";
+inline constexpr char referenceAnalysisEnglish[] = R"nbdoc(@reference_analysis_english@)nbdoc";
+}

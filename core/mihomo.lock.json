@@ -1,0 +1,14 @@
+{
+  "name": "mihomo",
+  "version": "v1.19.32-halfclose.1",
+  "os": "windows",
+  "arch": "amd64",
+  "sourceRoot": "E:/Code/mihomo-1.19.32",
+  "observedSourceHead": "4ec827bcef5df96560a00dfe71d6945527a07ee3",
+  "relativePath": "bin/mihomo-windows-amd64-v1.19.32-halfclose.1.exe",
+  "sha256": "951bfd2f513ac7de486e53f2bbf1bf804e0a903bb19b237a744d11ca49023755",
+  "go": "go1.26.8",
+  "tags": [
+    "with_gvisor"
+  ]
+}

@@ -1,0 +1,9 @@
+// M20 · 构建时从 core/mihomo.lock.json 生成，禁止按 PATH 搜索其他版本。验证见 U20。
+#pragma once
+namespace nuclearboat::sdk::adapters::pinned{
+inline constexpr wchar_t executable[]=LR"nb(@pinned_sourceRoot@/@pinned_relativePath@)nb";
+inline constexpr char sha256[]="@pinned_sha256@";
+inline constexpr char signature[]="Mihomo Meta @pinned_version@ @pinned_os@ @pinned_arch@ with @pinned_go@";
+inline constexpr char version[]="@pinned_version@";
+inline constexpr char tag[]="@pinned_tag@";
+}

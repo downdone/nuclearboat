@@ -1,0 +1,18 @@
+<!-- M25 桌面资源。仅为桌面与实窗测试嵌入既有品牌文件。验证见 tests/e2e。 -->
+<RCC>
+    <qresource prefix="/brand">
+        <file alias="lockup.svg">../../../assets/lockup.svg</file>
+        <file alias="lockup-dark.svg">../../../assets/lockup-dark.svg</file>
+        <file alias="nuclearboat.png">../../../assets/nuclearboat.png</file>
+    </qresource>
+    <qresource prefix="/regions">
+        <file alias="JP.svg">../../../assets/regions/JP.svg</file>
+        <file alias="HK.svg">../../../assets/regions/HK.svg</file>
+        <file alias="SG.svg">../../../assets/regions/SG.svg</file>
+        <file alias="US.svg">../../../assets/regions/US.svg</file>
+        <file alias="DE.svg">../../../assets/regions/DE.svg</file>
+        <file alias="UK.svg">../../../assets/regions/UK.svg</file>
+        <file alias="NL.svg">../../../assets/regions/NL.svg</file>
+        <file alias="FR.svg">../../../assets/regions/FR.svg</file>
+    </qresource>
+</RCC>

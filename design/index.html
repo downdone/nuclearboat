@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../assets/app.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="guide.css">
+<title>nuclearboat · 视觉规范</title>
+</head>
+<body>
+<header><div class="top"><a class="brand" href="../index.html"><img src="../assets/lockup.svg" alt="nuclearboat"></a><nav><a href="scenarios.html">使用场景</a>
+<a href="compare.html" >方案对比</a><a href="reference.html" >原型分析</a><a href="product.html" >功能定义</a><a href="index.html" aria-current="page">视觉规范</a>
+<a class="navlink" href="../index.html">打开桌面原型　↗</a></nav></div></header>
+<main class="index"><div class="title"><h1>桌面视觉规范</h1><a href="compare.html">三套方案并排对比　↗</a></div>
+<div class="wordmark"><img src="../assets/lockup-dark.svg" alt="nuclearboat"><div><h3>A　潜航 · 默认</h3><p>指挥塔、艇身和尾舵构成主轮廓。艇壳中间的水平留白在 16 px 托盘图标里保留一行像素，确保深浅底都能看清。</p></div></div>
+<h2><span>01</span>图标与字标</h2><div class="grid">
+<div class="tile"><div class="cardbar"><h3>单色图形</h3><a href="../assets/mark.svg" download>SVG ↓</a></div><div class="pair"><img class="large" src="../assets/mark.svg" alt="潜艇图形"></div><p>图形和全小写字标共用一条视觉中线。组合标志宽度至少 120 px，四周留白至少为高度的四分之一。</p></div>
+<div class="tile"><div class="cardbar"><h3>应用图标</h3><a href="../assets/nuclearboat.ico" download>ICO ↓</a></div><div class="pair"><img src="../assets/app.svg" alt="蓝底应用图标"><img style="width:40px" src="../assets/app.svg" alt=""></div><p>80 格画板，圆角 18 格，图形居中。ICO 包含 16、24、32、48、64、128、256 px。</p></div>
+<div class="tile night"><div class="cardbar"><h3>托盘轮廓</h3><a href="../assets/tray-light.svg" download>SVG ↓</a></div><div class="pair"><img class="tray" src="../assets/tray-light.svg" alt="反白标志"><img class="small" src="../assets/tray-light.svg" alt=""></div><p>单色托盘版加高艇身，收紧指挥塔。随系统任务栏底色选择深色或反白。</p></div></div>
+<h2><span>02</span>颜色的职责</h2>
+<div class="swatches"><div style="background:#185FB8;color:white"><span>品牌蓝</span><b>#185FB8</b></div><div style="background:#72B1FC;color:#12151A"><span>深色交互</span><b>#72B1FC</b></div><div style="background:#347ACB;color:white"><span>开关</span><b>#347ACB</b></div><div style="background:#EDEFF2;color:#12151A"><span>主文字</span><b>#EDEFF2</b></div><div style="background:#55C495;color:#12151A"><span>连通</span><b>#55C495</b></div><div style="background:#FA817A;color:#12151A"><span>超时</span><b>#FA817A</b></div></div>
+<div class="grid two" style="margin-top:16px"><div class="spec night"><h3>深色 · 默认</h3><p>画布 #101113　·　分组 #1A1C20　·　侧栏 #1C1E22</p><p>主文字 #EDEFF2，协议、更新时间和文件大小使用次级文字。使用开关表达运行状态，绿色提示连通，橙色提示延迟较高，超时标红。</p></div>
+<div class="spec"><h3>浅色</h3><p>画布 #F3F4F6　·　分组 #FFFFFF　·　侧栏 #F6F7F9</p><p>操作色 #185FB8，辅助文字 #687383。白色旗帜使用细轮廓。三套外观共用勾选、延迟、超时和默认文件标记。</p></div></div>
+<h2><span>03</span>桌面列表与工具栏</h2>
+<div class="grid two"><div class="spec">
+<div class="sample"><strong style="font-size:14px">全局路由</strong><small>14 px　主栏标题</small></div>
+<div class="sample"><span style="font-size:14px">日本 三网优化 IEPL 专线 03</span><small>14 px　行标题</small></div>
+<div class="sample"><span style="font-size:11px;color:var(--muted)">VLESS / XTLS-RPRX-VISION / UDP</span><small>11 px　协议与时间</small></div>
+<div class="sample"><span style="font-size:14px;color:#157651">32 ms</span><small>14 px　测试结果</small></div>
+</div><div class="spec"><h3>系统字体与线性图标</h3><p>Windows 优先 Segoe UI 和微软雅黑，macOS 使用系统字体和苹方。延迟、时间和速率数字按等宽字形排列。</p><div class="legend" id="icons"></div><script src="../icons.js"></script><script src="guide.js"></script><p>标题区 56 px，侧栏选项 32 px。节点行高默认 38 px，可改为 46 px。详情图标 16 px，按钮宽 28 px。行内分隔线和正文从组左 41 px 处开始。</p></div></div>
+<h2><span>04</span>三套资产</h2>
+<article><h3>A　潜航　#185FB8</h3><div class="assets" style="margin-top:10px"><a download href="../assets/lockup.svg">标准字标 ↓</a><a download href="../assets/lockup-dark.svg">深色背景字标 ↓</a><a download href="../assets/mark.svg">独立图形 ↓</a><a download href="../assets/mark-light.svg">反白图形 ↓</a><a download href="../assets/app.svg">图标 SVG ↓</a><a download href="../assets/nuclearboat.ico">Windows ICO ↓</a><a download href="../assets/nuclearboat.png">1024 px PNG ↓</a><a download href="../assets/tray.svg">深色托盘 ↓</a><a download href="../assets/tray-light.svg">反白托盘 ↓</a></div></article><article><h3>B　双径　#00766E</h3><div class="assets" style="margin-top:10px"><a download href="../assets/b/lockup.svg">标准字标 ↓</a><a download href="../assets/b/lockup-dark.svg">深色背景字标 ↓</a><a download href="../assets/b/mark.svg">独立图形 ↓</a><a download href="../assets/b/mark-light.svg">反白图形 ↓</a><a download href="../assets/b/app.svg">图标 SVG ↓</a><a download href="../assets/b/nuclearboat.ico">Windows ICO ↓</a><a download href="../assets/b/nuclearboat.png">1024 px PNG ↓</a><a download href="../assets/b/tray.svg">深色托盘 ↓</a><a download href="../assets/b/tray-light.svg">反白托盘 ↓</a></div></article><article><h3>C　声标　#5356AD</h3><div class="assets" style="margin-top:10px"><a download href="../assets/c/lockup.svg">标准字标 ↓</a><a download href="../assets/c/lockup-dark.svg">深色背景字标 ↓</a><a download href="../assets/c/mark.svg">独立图形 ↓</a><a download href="../assets/c/mark-light.svg">反白图形 ↓</a><a download href="../assets/c/app.svg">图标 SVG ↓</a><a download href="../assets/c/nuclearboat.ico">Windows ICO ↓</a><a download href="../assets/c/nuclearboat.png">1024 px PNG ↓</a><a download href="../assets/c/tray.svg">深色托盘 ↓</a><a download href="../assets/c/tray-light.svg">反白托盘 ↓</a></div></article><div class="assets" style="margin-top:14px"><a download href="tokens.css">主题变量 ↓</a><a download href="vi-spec.md">使用说明 ↓</a></div>
+<div class="foot"><span>nuclearboat　 /　桌面交互原型　 /　03</span><a href="../index.html">返回原型　→</a></div></main>
+</body></html>

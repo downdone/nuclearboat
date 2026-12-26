@@ -1,0 +1,25 @@
+nuclearboat   /   Windows x64   /   mihomo v1.19.32-halfclose.1
+
+简体中文
+
+1. 将整个目录解压到可写位置，运行根目录的 nuclearboat.exe。首次打开是英文，在 Settings → Language 切换到简体中文。设置 → 其他 → 浅色模式可切换主题。拖动标题区可移动窗口，双击可最大化或还原。
+2. 首页右上角选 +，添加 HTTPS 订阅或手动节点。确认预览后单击选线。此包没有预置节点。
+3. 点「连通性测试」测延迟。TCP 测节点端口。连接后可用 HTTP，经所测节点请求 https://www.gstatic.com/generate_204。测试不会替你换线。
+4. 打开首页开关，在要测试的应用里把 HTTP 和 HTTPS 的代理都指向 HTTP 代理 127.0.0.1:7890。点击当前节点可查看本机地址与速率。此版本不改 Windows 系统代理，不启用 TUN。若端口被占用，请先确认端口空闲。
+5. 「全局路由」可选配置、代理和直连。直连时入口仍在运行。「数据 → 统计」显示本机代理的流量。首次采样建立基准，保持连接几秒后再发送请求。
+6. 结束时先撤销测试应用的代理，再关闭连接。退出后可移走整个目录。Data 存放节点、订阅、偏好和统计，请勿分享。凭据绑定当前 Windows 用户。保留旧包和各自的 Data，切勿覆盖解压。
+
+订阅读取单一顶层 proxies 列表，支持受限 Clash YAML 的 HTTP、SOCKS5 和 VLESS TCP，最多 500 项、1 MiB。其他顶层规则和端口不会导入。不支持的协议、UDP、Reality、WS、复杂嵌套或 Base64 分享串会导致拒绝整批。可单独手动添加 Trojan TLS 或 Shadowsocks AES-128-GCM。应用只提供本机 HTTP 入口，开关打开代表本机服务已核实，远端可达性需用实际请求确认。
+
+English
+
+1. Extract the whole archive to a writable folder. Run nuclearboat.exe at the top level. Choose Settings → Language to change the interface. Toggle Settings → Other → Light mode to switch themes. Drag the title bar to move the window or double-click to maximize or restore.
+2. Use + on Home to add an HTTPS subscription or a manual node. Confirm the preview and click a node. No service or credentials are bundled.
+3. Connectivity test checks the endpoint over TCP. When connected, HTTP tests request https://www.gstatic.com/generate_204 through the tested node. Tests leave the selection unchanged.
+4. Turn the connection on. Configure the test application to use the HTTP proxy at 127.0.0.1:7890 for both HTTP and HTTPS. Click the active node for the address and rates. The listener requires a free port. Windows system proxy settings stay untouched and TUN is off.
+5. Global routing offers Profile, Proxy and Direct. Direct keeps the listener running. Data → Statistics counts traffic through this listener. Allow a few seconds for the first baseline before sending traffic.
+6. Remove the proxy in your test application before disconnecting. Quit before moving the folder. Keep Data private. Saved credentials depend on the current Windows account. Keep each build in its own folder.
+
+HTTPS feeds must contain one top-level proxies list in the supported Clash YAML subset. HTTP, SOCKS5 and VLESS over TCP are accepted, up to 500 entries and 1 MiB. Other top-level settings are ignored. Unsupported entries, UDP, Reality, WS, complex nested options and Base64 link lists are rejected. Trojan TLS and Shadowsocks AES-128-GCM can be added manually. A running local listener does not guarantee upstream reachability.
+
+This is an unsigned test build. The bundled core and its source are identified in Notices. Virtual-machine acceptance is pending.

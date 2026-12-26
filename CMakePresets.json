@@ -1,0 +1,77 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "windows-kit",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/out/build/${presetName}",
+            "environment": {
+                "PATH": "$penv{NUCLEARBOAT_MINGW_ROOT}/bin;$penv{NUCLEARBOAT_QT_ROOT}/bin;$penv{PATH}"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_CXX_COMPILER": "$penv{NUCLEARBOAT_MINGW_ROOT}/bin/g++.exe",
+                "CMAKE_PREFIX_PATH": "$penv{NUCLEARBOAT_QT_ROOT}",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "BUILD_TESTING": "ON"
+            }
+        },
+        {
+            "name": "windows-x64",
+            "inherits": "windows-kit",
+            "cacheVariables": {
+                "NUCLEARBOAT_ALLOW_COMPATIBILITY_KIT": "OFF"
+            }
+        },
+        {
+            "name": "framework-compat",
+            "inherits": "windows-kit",
+            "cacheVariables": {
+                "NUCLEARBOAT_ALLOW_COMPATIBILITY_KIT": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "windows-x64",
+            "configurePreset": "windows-x64",
+            "jobs": 8
+        },
+        {
+            "name": "framework-compat",
+            "configurePreset": "framework-compat",
+            "jobs": 8
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "windows-x64",
+            "configurePreset": "windows-x64",
+            "environment": {
+                "QT_QPA_PLATFORM": "offscreen"
+            },
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "jobs": 4,
+                "noTestsAction": "error"
+            }
+        },
+        {
+            "name": "framework-compat",
+            "configurePreset": "framework-compat",
+            "environment": {
+                "QT_QPA_PLATFORM": "offscreen"
+            },
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "jobs": 4,
+                "noTestsAction": "error"
+            }
+        }
+    ]
+}

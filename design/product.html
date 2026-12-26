@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../assets/app.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="guide.css">
+<title>nuclearboat · 功能定义</title>
+</head>
+<body>
+<header><div class="top"><a class="brand" href="../index.html"><img src="../assets/lockup.svg" alt="nuclearboat"></a><nav><a href="scenarios.html">使用场景</a>
+<a href="compare.html">方案对比</a><a href="reference.html" >原型分析</a><a href="product.html" aria-current="page">功能定义</a><a href="index.html" >视觉规范</a>
+<a class="navlink" href="../index.html">打开桌面原型　↗</a></nav></div></header>
+<main class="product"><div class="title"><h1>桌面端功能定义</h1><small>nuclearboat　 /　04</small></div>
+<div class="showcase"><a href="../previews/home.png"><img src="../previews/home.png" alt="首页三行控制区及节点列表"></a>
+<div><h2 style="margin:0">让节点列表成为主界面</h2><p>用户自备节点或订阅。打开窗口，第一行看当前线路并控制连接，第二行决定流量去向，第三行测试可用性。<a href="scenarios.html">试用 8 个桌面场景 →</a></p>
+<strong class="metric">4 → 10 <span>条完整节点</span></strong><p>在同一个 996 × 662 窗口，首行从 y = 379 提前到 262，行高从 59 降为 38 px。</p><a href="reference.html">查阅九张截图的测量与推断　→</a></div></div>
+<h2><span>01</span>四个页面分工</h2>
+<table><tr><th>页面</th><th>一级操作</th><th>进入详情后</th></tr>
+<tr><td>首页</td><td>当前节点、连接开关、全局路由、连通性测试。订阅分组可折叠、单独更新。右上角加号添加节点。节点名下显示协议，分组名下显示订阅更新时间。</td><td>点击当前线路查看状态与速率。节点名称负责选中，延迟数字负责单测，ⓘ 打开详情和收藏。全局测试不替换节点。</td></tr>
+<tr><td>配置</td><td>恢复默认配置、导入…、测试规则。右上角加号可新建、选取本地文件或从网址下载。</td><td>橙点指默认文件，勾选指当前文件。点击文件名启用，ⓘ 查看规则或设为默认。恢复时启用默认项，保留其他文件。</td></tr>
+<tr><td>数据</td><td>自动删除策略、代理与 DNS 日志、同名处理、节点清单导入导出、删除所有节点、统计与设备传输。</td><td>日志分开浏览与清空。统计页显示今日或近 7 天的上传和下载。删除全部节点需确认，随后断开连接。</td></tr>
+<tr><td>设置</td><td>语言、延迟测试方法、更新、其他。</td><td>配置、订阅、GeoLite2 数据库各有独立的更新频率。原型仅记录意向，不启动后台服务。</td></tr>
+</table>
+<h2><span>02</span>三种导入分别管理什么</h2>
+<div class="grid"><div class="tile"><div class="tag">首页　/　添加节点</div><h3>订阅或手动节点</h3><p>类型默认 Subscribe，填入有效地址才可保存。可设 UDP、证书例外、TCP、数量、用户代理、密码、过滤和备注。手动类型改填服务器及端口。没有可用结果时保留输入。</p></div>
+<div class="tile"><div class="tag">配置　/　导入…</div><h3>下载分流配置</h3><p>单一 URL 输入框，Enter 下载、Esc 取消。下载后加入本地文件集合，需手动启用。不会增加节点，也不会改变当前线路。</p></div>
+<div class="tile"><div class="tag">数据　/　导入节点…</div><h3>批量清单</h3><p>接受本原型导出的 JSON。导出包含名称、协议和分组，回读时归入本地节点。同名默认跳过，也可选择更新协议或自动重命名。清单不含凭据，无法还原真实连接。</p></div></div>
+<h2><span>03</span>连接与路由</h2>
+<table><tr><th>状态或策略</th><th>行为</th><th>边界条件</th></tr>
+<tr><td>空列表</td><td>引导添加，第一条节点自动选中。</td><td>添加后保持断开，直到用户打开开关。</td></tr>
+<tr><td>未连接</td><td>选择节点只改变连接目标。开关发起连接。</td><td>再次按开关取消，成功后开始计时。</td></tr>
+<tr><td>已连接</td><td>切换目标时先验证，成功后替换原连接。</td><td>目标超时且未启用回退时保留原线路。手动测速只更新结果。</td></tr>
+<tr><td>配置</td><td>从上到下匹配启用的配置。示例中 .local 直连，default.conf 额外直连 .cn，work.conf 额外直连 .office.example。</td><td>其余走代理。测试规则会同时解释配置命中和路由预测。</td></tr>
+<tr><td>代理 / 直连</td><td>两者都覆盖配置规则，分别通过所选节点或直接访问。</td><td>直连模式可保持运行。切回代理时检查所选节点，避免误报已连接。</td></tr>
+<tr><td>场景</td><td>按公共 Wi-Fi、家庭 Wi-Fi、办公网络分别选择代理、直连或配置。可更改每个场景的策略。</td><td>原型用手动模拟网络演示，不读取网络名称或位置。</td></tr>
+<tr><td>启用回退</td><td>独立开关。目标超时时从指定分组挑选延迟最低的可用节点，默认使用当前分组。</td><td>均不可用时提示换节点，不擅自切换到直连。这是本产品的选择算法。</td></tr>
+</table>
+<h2><span>04</span>从用户遇到的问题开始</h2>
+<p style="margin-bottom:14px">点击场景名直接体验。每个场景从独立会话开始，不会覆盖主窗口偏好。</p>
+<table><tr><th>体验场景</th><th>用户的处境</th><th>在界面上如何处理</th><th>如何确认或撤回</th></tr>
+<tr><td><a href="../index.html?vi=a&scenario=first">首次连接 ↗</a></td><td>拿到链接，不知道要填哪些参数。</td><td>选择添加订阅，粘贴链接，预览节点和协议后确认。</td><td>只选中第一条。地址错误时保留输入，连接由用户发起。</td></tr>
+<tr><td><a href="../index.html?vi=a&scenario=slow">会议卡顿 ↗</a></td><td>需要更低延迟，担心换线会掉线。</td><td>点击连通性测试，查看列表中的延迟并手动选中其他节点。</td><td>可从连接状态切回上一节点。未启用回退时，试切超时保留原线路。</td></tr>
+<tr><td><a href="../index.html?vi=a&scenario=pause">临时停用 ↗</a></td><td>短暂关闭，怕忘记恢复。</td><td>点顶部节点名暂停 5 分钟，首页显示恢复时刻。</td><td>可提前恢复或取消计划。单独关闭开关不安排重连。</td></tr>
+<tr><td><a href="../index.html?vi=a&scenario=travel">切换网络 ↗</a></td><td>到家后是否还在用代理？</td><td>从场景设置模拟到家，首页同时给出网络名称和生效策略。</td><td>直连时保留选中节点，切回公共网络后再次使用。</td></tr>
+<tr><td><a href="../index.html?vi=a&scenario=drop">线路中断 ↗</a></td><td>原节点超时，其他线路仍可用。</td><td>点连接中断这一行，选择重试或切换并连接。</td><td>回退限定在所选分组。无可用候选就保持断开，不自动改为直连。</td></tr>
+<tr><td><a href="../index.html?vi=a&scenario=offline">电脑离线 ↗</a></td><td>从休眠恢复后没有网络。</td><td>暂停测速和刷新，保留最近结果。联网后尝试一次重连。</td><td>允许取消自动重连，取消后联网保持断开。</td></tr>
+<tr><td><a href="../index.html?vi=a&scenario=expired">更新失败 ↗</a></td><td>担心刷新会清空可用线路。</td><td>对应分组提示地址失效，保留上次成功时间、节点和连接。</td><td>可重试或替换地址。原型只验证地址格式，复用同一批示例节点。</td></tr>
+<tr><td><a href="../index.html?vi=a&scenario=split">分流排查 ↗</a></td><td>内网命中直连，却仍走代理。</td><td>测试网址，列出配置、命中规则和路由策略。</td><td>用户确认后切换全局路由并复测同一域名。测试不访问网站。</td></tr></table>
+<h2>交互优先级</h2>
+<article><h3>保持当前工作连续</h3><p>连接状态与节点选择分别记录。全局测速只改变数据。用户自行选择线路。原型将 250 ms 及以上标为橙色。该阈值为设计假设，延迟无法代表带宽或会议质量。</p></article>
+<article><h3>把恢复操作放在受影响的位置</h3><p>网络离线时，第一行直接提供恢复入口。单个订阅失效只在对应分组提示。规则冲突在测试结果中解释。持续的问题保留操作入口，处理后自动收起。</p></article>
+<article><h3>验证用户能否独立完成</h3><p>从场景列表直接进入原型，尝试从空列表连接、找回上一条线路、辨别电脑离线与节点超时、判断为什么办公网站经过代理。记录误点、寻找入口的时间和能否说清当前状态。这些场景来自参考截图和产品推演，尚未做真实用户研究。</p></article>
+<h2><span>05</span>桌面补充与实现边界</h2>
+<article><h3>参考图未展示的操作由本方案定义</h3><p>首页工具带依次为排序、搜索、全部更新、更多。更多收纳定位、收藏过滤、折叠。桌面保留四项侧栏，三种外观在方案对比页预览。Ctrl + F 搜索，Ctrl + Enter 控制连接，Alt + N 添加，Alt + T 测试，Alt + 1 至 4 切页。窗口控制交给宿主系统。</p></article>
+<article><h3>本次交付为离线交互原型</h3><p>原型实际处理筛选、路由选择、域名规则匹配和演示清单的本地读写。连接、测速、日志、流量、订阅内容、更新、扫描和设备传输均为模拟。配置导入只用文件名、大小或地址生成样例。密码、其他传输参数及系统权限不用于真实联网。刷新重置节点、配置和恢复计划。主窗口仅保存偏好，体验页内的偏好随场景重置。</p></article>
+<article><h3>正式开发需独立验收</h3><p>接入代理引擎和系统设置，验证协议兼容、凭据保管、订阅更新失败回滚、休眠唤醒、后台更新和退出恢复。托盘、Tailscale 与局域网传输需平台集成。移动端专属设置不在本次范围内。</p></article>
+<h2><span>06</span>桌面预览</h2><div class="grid two"><div><a href="../previews/home.png"><img class="peek" loading="lazy" src="../previews/home.png" alt="home"></a><figcaption>首页 · 深色</figcaption></div><div><a href="../previews/light.png"><img class="peek" loading="lazy" src="../previews/light.png" alt="light"></a><figcaption>首页 · 浅色</figcaption></div><div><a href="../previews/config.png"><img class="peek" loading="lazy" src="../previews/config.png" alt="config"></a><figcaption>配置</figcaption></div><div><a href="../previews/data.png"><img class="peek" loading="lazy" src="../previews/data.png" alt="data"></a><figcaption>数据</figcaption></div><div><a href="../previews/settings.png"><img class="peek" loading="lazy" src="../previews/settings.png" alt="settings"></a><figcaption>设置</figcaption></div><div><a href="../previews/routing.png"><img class="peek" loading="lazy" src="../previews/routing.png" alt="routing"></a><figcaption>全局路由</figcaption></div><div><a href="../previews/add.png"><img class="peek" loading="lazy" src="../previews/add.png" alt="add"></a><figcaption>添加节点</figcaption></div><div><a href="../previews/import.png"><img class="peek" loading="lazy" src="../previews/import.png" alt="import"></a><figcaption>从网址下载配置</figcaption></div><div><a href="../previews/statistics.png"><img class="peek" loading="lazy" src="../previews/statistics.png" alt="statistics"></a><figcaption>流量统计</figcaption></div><div><a href="../previews/compact-window.png"><img class="peek" loading="lazy" src="../previews/compact-window.png" alt="compact-window"></a><figcaption>窄窗口</figcaption></div></div>
+<div class="foot"><span>nuclearboat　 /　桌面交互原型　 /　04</span><a href="../index.html">返回原型　→</a></div></main>
+</body></html>

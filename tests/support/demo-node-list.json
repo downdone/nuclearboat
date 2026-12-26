@@ -1,0 +1,5 @@
+[
+  { "name": "Pacific 01", "protocol": "HTTP", "group": "Pacific" },
+  { "name": "Atlantic 02", "protocol": "SOCKS5", "group": "Atlantic" },
+  { "name": "Pacific 01", "protocol": "VLESS" }
+]

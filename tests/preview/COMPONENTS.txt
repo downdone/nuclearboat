@@ -1,0 +1,23 @@
+nuclearboat    /    Preview components    /    2026.12.26
+
+Qt 6.12.1 (Qt Base, Qt SVG) is dynamically loaded. Qt copyright and package
+information are in the accompanying SPDX inventories and windows-kit.lock.json.
+The GNU LGPL v3 and GPL v3 texts accompany these dynamically loaded modules.
+The Qt DLLs and plugins are unchanged. To test a compatible rebuilt library,
+replace it in a separate copy and update the matching digest in SHA256SUMS.
+Source modules are qtbase and qtsvg at v6.12.1.
+https://code.qt.io/cgit/qt/qtbase.git/?h=v6.12.1
+https://code.qt.io/cgit/qt/qtsvg.git/?h=v6.12.1
+
+MinGW-w64, GCC 15.1.0 and libwinpthread are from the pinned Qt Windows kit.
+The COPYING files and runtime exception are reproduced from that kit.
+
+mihomo v1.19.32-halfclose.1    /    Windows amd64    /    with_gvisor
+Source commit 4ec827bcef5df96560a00dfe71d6945527a07ee3
+The local core branch includes configurable idle cleanup for half-closed TCP relays.
+The locked build is copied unchanged. The preview does not invoke it.
+See mihomo.lock.json, mihomo-LICENSE.txt and the matching source archive.
+The Windows guard is included separately for isolated recovery checks.
+
+SHA256SUMS covers the runtime payload. It checks consistency with this local
+manifest. This preview has no publisher signature. Keep the original archive.

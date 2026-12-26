@@ -1,0 +1,2 @@
+// D28 · 资源与 Qt 窗口共用既有船形标识。
+1 ICON "@PROJECT_SOURCE_DIR@/assets/nuclearboat.ico"
